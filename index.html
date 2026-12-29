@@ -891,7 +891,7 @@ function showTypes(first){const d=$("dlg"),a=document.activeElement,v=!first&&a&
  if(first)ask(html);else{d.innerHTML=html;d.scrollTop=y;const e=[...d.querySelectorAll("[data-a=type]")].find(x=>x.dataset.v===v);if(e)e.focus({preventScroll:true})}}
 const pickType=v=>{Q.gs=v==="all"?[]:Q.gs.includes(v)?Q.gs.filter(x=>x!==v):[...Q.gs,v]};
 const DICE=()=>SVG('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01" stroke-width="3"/>',32);
-const rnd=()=>btn("random",DICE()+`<span>${T("Menu rawak","Random menu")}</span>`,{c:"dice"});
+const rnd=()=>btn("random",DICE()+`<span>${T("Aturkan menu","Random menu")}</span>`,{c:"dice"});
 const monthOff=k=>{const a=dt(today()),b=dt(k);return(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth()};
 function calendar(m0,sel,act,ok){const ks=monthKeys(m0.getFullYear(),m0.getMonth()),b=m0.getDay(),e=(7-(b+ks.length)%7)%7,ar=(v,p,l)=>btn("mon",SVG(p,34),{v,x:` aria-label="${l}"`}),x="<span></span>";
  return`<div class="calb" id="calb"><div class="calh">${ar(-1,'<path d="M15 5l-7 7 7 7"/>',T("Bulan sebelum","Previous month"))}<p aria-live="polite">${mName(m0.getMonth())}<br>${m0.getFullYear()}</p>${ar(1,'<path d="M9 5l7 7-7 7"/>',T("Bulan depan","Next month"))}</div>
@@ -1053,8 +1053,8 @@ const A={
  guest:v=>{const[k,n]=v.split("|");const p=S.plan[k];p.g=shift(0,20,p.g+ +n);save();render()},
  kind:v=>{const[k,t]=v.split("|"),p=S.plan[k]||{d:0,k:"",g:0};if(p.k===t&&!p.d)return act(()=>{delete S.plan[k]},T("Sudah ditukar","Changed"));act(()=>{S.plan[k]={...p,k:p.k===t?"":t}},p.k===t?T("Sudah ditukar","Changed"):t==="out"?T("Duit makan luar tidak dikira","Eating-out cost is not counted"):T("Tiada barang perlu dibeli untuk hari itu","No groceries needed for that day"))},
  clear:v=>act(()=>{delete S.plan[v]},T("Hari dikosongkan","Day cleared")),
- random:()=>ask(`<div><h2>${T("Menu rawak","Random menu")}</h2><p>${T("Kami pilihkan lauk untuk anda. Untuk berapa lama?","We choose the dishes for you. For how long?")}</p>${[[1,T("Hari ini sahaja","Today only")],[7,T("1 minggu","1 week")],[30,T("1 bulan","1 month")],[99,T("3 bulan","3 months")]].map(x=>btn("shuffle",x[1],{v:x[0]})).join("")}<p class="info">${T("Lauk yang sudah dirancang akan ditukar. Makan luar dan lebihan tidak berubah.","Dishes already planned will change. Eating out and leftovers stay the same.")}</p>${btn("close",T("Kembali","Back"))}</div>`),
- shuffle:v=>{close();let n=0;act(()=>{n=shuffle(+v)},"");n?say(T(`Menu rawak sedia untuk ${n} hari`,`Random menu ready for ${n} day${n>1?"s":""}`),true):say(T("Tiada hari untuk ditukar","No days to change"));window.scrollTo(0,0)},
+ random:()=>ask(`<div><h2>${T("Aturkan menu","Random menu")}</h2><p>${T("Kami pilihkan lauk untuk anda. Untuk berapa lama?","We choose the dishes for you. For how long?")}</p>${[[1,T("Hari ini sahaja","Today only")],[7,T("1 minggu","1 week")],[30,T("1 bulan","1 month")],[99,T("3 bulan","3 months")]].map(x=>btn("shuffle",x[1],{v:x[0]})).join("")}<p class="info">${T("Lauk yang sudah dirancang akan ditukar. Makan luar dan lebihan tidak berubah.","Dishes already planned will change. Eating out and leftovers stay the same.")}</p>${btn("close",T("Kembali","Back"))}</div>`),
+ shuffle:v=>{close();let n=0;act(()=>{n=shuffle(+v)},"");n?say(T(`Menu sudah diaturkan untuk ${n} hari`,`Random menu ready for ${n} day${n>1?"s":""}`),true):say(T("Tiada hari untuk ditukar","No days to change"));window.scrollTo(0,0)},
  undo:()=>{if(!undo)return;const o=JSON.parse(undo);undo=null;S.plan=o.plan;S.cooked=o.cooked;purge();save();render();say(T("Sudah dibatalkan","Undone"))},
  hush:()=>{stopRing();say("")},
  cook:()=>{const k=today(),p=S.plan[k];if(!S.cook||S.cook.date!==k||S.cook.d!==p.d)S.cook={date:k,d:p.d,step:-1,got:[]};save();go("cook")},
