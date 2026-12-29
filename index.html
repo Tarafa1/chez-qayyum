@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Chez Qayyum","alternateName":"Masak Apa?","url":"https://afatkhal.github.io/chez-qayyum/","description":"Chez Qayyum: a free halal meal planner for Singapore homes. 207 dishes with recipes, menus for up to 3 months and a grocery list, in Malay and English.","applicationCategory":"LifestyleApplication","operatingSystem":"Any","inLanguage":["ms","en"]}</script>
 <link rel="icon" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
+<link rel="apple-touch-icon" href="icon.png">
 <meta name="theme-color" content="#568EA6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Chez Qayyum">
@@ -152,7 +152,7 @@ dialog .end{position:sticky;bottom:-20px;background:#FFF;padding:12px 0 20px;mar
 .nx .nxt{background:#CBE8CF;border-color:#7DB488;color:var(--deep)}
 .sec:empty{display:none}
 .abt{margin:28px 18px 0;padding:24px 0 0;border-top:2px solid var(--line);display:flex;flex-direction:column;gap:12px}.abt h2{margin-top:6px}.abt ul{list-style:disc;margin:0;padding:0 0 0 22px;display:flex;flex-direction:column;gap:10px}.abt li{display:list-item;border:0;padding:0}
-.lgo{width:160px;height:160px;margin:0 auto;border-radius:24px;background:var(--pink);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-weight:700;color:var(--wine)}.lgo img{width:100%;height:100%;object-fit:contain;background:#FFF}.lgo span+img{position:absolute;opacity:0;width:1px;height:1px}
+.lgo{width:200px;height:200px;margin:0 auto;border-radius:24px;background:var(--pink);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-weight:700;color:var(--wine)}.lgo img{width:100%;height:100%;object-fit:contain;background:#FFF}.lgo span+img{position:absolute;opacity:0;width:1px;height:1px}
 .haq{display:flex;flex-direction:column;gap:4px;margin:24px 18px 0;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--sky);color:var(--ink);text-decoration:none}.haq img{width:110px;height:110px;object-fit:contain;border-radius:18px;background:#FFF;align-self:center;margin-bottom:6px}.haq .hb{margin-top:10px;min-height:64px;padding:12px;border-radius:14px;background:var(--coral);color:var(--deep);font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center}.haq b{font-size:1.25rem;color:var(--wine)}
 /* Wall calendar: month in the middle on top, arrows at its sides */
 .calb{border:2px solid var(--blue);border-radius:18px;overflow:hidden;background:#FFF;touch-action:pan-y}
@@ -946,7 +946,7 @@ function dayPanel(k,cal){const p=S.plan[k],past=k<today(),ck=S.cooked[k],r=p?day
  h+=`<div class="two">${btn("kind",T("Makan lebihan","Eat leftovers"),{v:k+"|left",c:p&&p.k==="left"?"on":"",p:!!(p&&p.k==="left")})}${btn("kind",T("Makan luar","Eat out"),{v:k+"|out",c:p&&p.k==="out"?"on":"",p:!!(p&&p.k==="out")})}</div>`;
  if(p&&cal&&k!==today())h+=btn("clear",T("Kosongkan hari ini","Clear this day"),{v:k});
  return h}
-const ABOUT=()=>`<footer class="abt"><div class="lgo"><span>Logo<br>Chez Qayyum</span><img src="logo.png" alt="Logo Chez Qayyum" onload="this.previousSibling.remove()" onerror="this.remove()"></div>
+const ABOUT=()=>`<footer class="abt"><div class="lgo"><span>Logo<br>Chez Qayyum</span><img src="logo-full.jpg" alt="Logo Chez Qayyum" onload="this.previousSibling.remove()" onerror="this.remove()"></div>
  <h2>${T("Tentang Chez Qayyum","About Chez Qayyum")}</h2>
  <p>${T("Aplikasi web ini membantu keluarga di Singapura menjawab soalan setiap hari: nak masak apa? Pilih lauk halal, rancang menu sampai 3 bulan, ikut resipi satu langkah demi satu langkah, dan sediakan senarai barang dapur ikut bajet.","This web app helps families in Singapore answer the daily question: what shall we cook? Choose halal dishes, plan up to 3 months, follow recipes one step at a time, and prepare a grocery list that fits your budget.")}</p>
  <p>${T("Kami berharap anda selesa dan senang menggunakan aplikasi ini.","We hope you feel comfortable and at ease using this web app.")}</p>
