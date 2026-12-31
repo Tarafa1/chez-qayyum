@@ -21,7 +21,7 @@
 <link rel="icon" href="logo.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#568EA6">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Chez Qayyum">
 <style>
@@ -111,7 +111,7 @@ button,.file{border:1px solid #8C8C8C;border-radius:14px}
 .rw{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 0;min-height:76px}.rw+.rw{margin-top:-14px}
 .rw.dn{background:none;color:var(--soft)}.rw.now{background:#FFF3D1;border:2px solid var(--gold);border-radius:16px;padding:12px 10px;margin-left:-10px;margin-right:-10px;width:calc(100% + 20px)}
 .rw>.g{overflow-wrap:anywhere}.rw>span:last-child:not(.g){text-align:right}.file{display:flex;align-items:center;justify-content:center}
-.rw[data-a=day]::after,.rw[data-a=price]::after,.rw[data-a=dish]::after,.rw[data-a=mg]::after,.rw[data-a=dr]::after{content:"›";font-size:1.7rem;line-height:1;flex:none}
+.rw[data-a=day]::after,.rw[data-a=price]::after,.rw[data-a=dish]::after,.rw[data-a=mg]::after,.rw[data-a=dr]::after,.rw[data-a=alldish]::after{content:"›";font-size:1.7rem;line-height:1;flex:none}
 .dy b{font-size:1.5rem;line-height:1}
 .pull{font-weight:700;font-size:2.2rem;line-height:1}.cost{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
 .step{font-size:1.4rem;font-weight:700;line-height:1.35}.deck{color:var(--soft)}
@@ -166,9 +166,46 @@ dialog .end{position:sticky;bottom:-20px;background:#FFF;padding:12px 0 20px;mar
 .calb .cal .td{box-shadow:inset 0 0 0 4px var(--wine)}
 .card .calb{margin:0 -10px}@media(max-width:350px){.wk b{font-size:16px}}
 .leg{display:flex;flex-wrap:wrap;gap:4px 18px}.leg i{font-style:normal;color:var(--wine);font-weight:700}.leg .q{display:inline-block;width:20px;height:20px;border:4px solid var(--wine);vertical-align:-3px}
+/* ===== Calm look: white page, one dark word colour, one blue for the main button. Coral only marks today, hearts and warnings. ===== */
+:root{--act:#1F6378;--tint:#EEF4F6;--wine:#0B4650;--deep:#0B4650;--green:#9DB9C3;--blue:#9DB9C3;--gold:#1F6378;--line:#D5E1E6;--sky:#EEF4F6;--pink:#EEF4F6;--sand:#EEF4F6;--soft:#41626B;--sh:0 1px 5px rgba(11,70,80,.14)}
+html{scroll-padding-top:70px}#app{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+#hdr{position:sticky;top:0;z-index:5;background:#FFF;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+#hdr>div{max-width:540px;margin:0 auto;padding:6px 14px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#hdr button{width:auto;flex:none}#hdr .brand{border:0;background:none;padding:0;min-height:48px;gap:10px;font-size:1.35rem;min-width:0;text-align:left}#hdr .brand img{height:44px;width:44px}
+#hdr .ham{width:48px!important;min-height:48px;padding:0;border-radius:12px;box-shadow:none;border:1px solid var(--blue)}
+button,.file{min-height:48px;padding:6px 12px;font-size:18px;border-radius:12px;border-color:var(--blue)}
+.go{min-height:50px;font-size:19px;background:var(--act);border:1px solid var(--act);color:#FFF}
+.on{background:var(--act);border-color:var(--act);color:#FFF}
+h1{font-size:1.4rem}h2{font-size:1.12rem}.now1 h1{font-size:1.35rem}.l{font-size:1.1rem}.pull{font-size:1.8rem}.step{font-size:1.3rem}
+.top{padding:12px 14px 0;gap:8px}.bd{padding:12px 14px;gap:12px}
+.st{grid-template-columns:52px minmax(0,1fr) 52px}.st button{width:52px;min-height:52px;font-size:1.4rem}.st p{font-size:1.3rem}
+.rw{min-height:56px;padding:8px 0;font-size:19px}.rw small{font-size:17px}.drawer .rw{min-height:56px}.bx{width:28px;height:28px;border-width:2px;border-color:#5E8594}[aria-pressed=true]>.bx{background:var(--act);border-color:var(--act)}
+.rw.now{background:var(--tint);border:1px solid var(--blue)}
+.hrt{width:46px;min-height:46px}.hrt svg{width:26px;height:26px}.hrt[aria-pressed=true] svg{fill:var(--coral);stroke:#B4484B}
+.bdg{font-size:17px;padding:3px 12px}.li .lb{min-height:0;font-size:19px}.lb .rcp{color:var(--act);font-weight:700;text-decoration:underline;text-underline-offset:3px;font-size:18px}
+.strip{margin:0 -14px;padding:0 14px}.strip button{font-size:17px;min-width:76px;padding:4px 6px}.strip button svg{width:44px!important}.strip .sel{border-color:var(--act);color:var(--act)}
+.book{padding:8px 14px calc(8px + env(safe-area-inset-bottom))}.book button{min-height:50px;padding:6px 26px}
+nav button{min-height:62px;padding:4px 2px;border-top-width:4px;color:var(--soft)}nav svg{height:32px}nav button.on{background:none;color:var(--act);border-top-color:var(--act)}
+#msg{bottom:calc(74px + env(safe-area-inset-bottom))}#msg.low{bottom:86px}#msg button{background:#FFF;border-color:#FFF;color:var(--ink)}
+.dots .f{background:var(--act)}.dots i{border:0;background:#D5E1E6;height:6px}ol.ls li b{background:var(--act);color:#FFF;width:1.8rem;height:1.8rem}
+.bad{background:#FBE3E2;color:#7A1512}.info,.info p{color:var(--ink)}.dice{background:#FFF;color:var(--ink)}.dice svg{width:24px;height:24px}
+.calh{background:var(--tint);grid-template-columns:52px minmax(0,1fr) 52px;padding:6px}.calh p{font-size:1.15rem}.calh button{width:46px;min-height:46px;background:#FFF;border:1px solid var(--blue)}.calh svg{width:24px;height:24px}
+.calb{border-width:1px}.calb .cal button{min-height:48px;font-size:1rem}.calb .cal .pl{background:#FFF}.calb .cal .se{background:var(--act);color:#FFF}.calb .cal .se i{color:#FFF}.calb .cal .td{box-shadow:inset 0 0 0 3px var(--coral)}.leg{font-size:17px}.leg .q{border-width:3px;border-color:var(--coral)}
+.drawer{color:var(--ink)}dialog.drawer{margin:0 0 0 auto;border-radius:20px 0 0 20px}
+input[type=text],input[type=tel]{min-height:50px;border-width:1px;border-color:#5E8594;border-radius:12px}
+input::placeholder{font-weight:400;color:#6B858D}.nx button{min-height:48px}.haq .hb{min-height:50px;background:var(--act);color:#FFF}
+/* Month, then seven days */
+.wkb{padding:10px 14px 0}.wkh{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;text-align:center;margin-bottom:8px}.wkh p{font-size:1.15rem;font-weight:700}
+.wkh button{width:46px;min-height:46px;padding:0;display:flex;align-items:center;justify-content:center}.wkh button:disabled{opacity:.35;cursor:default}
+.wkd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.wkd button{min-height:58px;padding:4px 0;font-weight:400;font-size:15px;line-height:1.15;border-color:var(--line)}
+.wkd button b{display:block;font-size:20px}.wkd .td{border:2px solid var(--coral)}.wkd .se{background:var(--act);border-color:var(--act);color:#FFF}
+.xp{background:var(--tint);border-radius:12px;padding:4px 12px}.xp .ls li:last-child{border:0}.two .on{font-weight:700}
+.endb{padding:14px 14px 0}.sub{width:auto;align-self:flex-start}.add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.add button{padding:6px 18px}
+.nt{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px;align-items:center;border-bottom:1px solid var(--line)}.nt .rw{border:0;margin:0}.nt .x{padding:0;display:flex;align-items:center;justify-content:center;border:0;color:var(--soft)}.nt .dn .g{text-decoration:line-through}
 </style>
 </head>
 <body>
+<header id="hdr"></header>
 <main id="app"><h1>Chez Qayyum</h1><p>Nak masak apa? Rancang menu halal dan barang dapur untuk seisi rumah.</p><p>Chez Qayyum: a free halal meal planner for Singapore homes. 207 dishes with recipes, menus for up to 3 months and a grocery list, in Malay and English.</p></main>
 <div id="msg" aria-live="polite"></div>
 <nav id="nav"></nav>
@@ -777,7 +814,7 @@ function clean(o){
  o=o&&typeof o==="object"?o:{};const num=(v,a,b,d)=>Number.isFinite(v)?Math.min(b,Math.max(a,Math.round(v))):d,isK=k=>/^\d{4}-\d\d-\d\d$/.test(k);
  const s={lang:o.lang==="en"?"en":"bm",setup:!!o.setup,pax:num(o.pax,1,11,2),budget:num(o.budget,50,1300,250),
   freq:["twice","week","month"].includes(o.freq)?o.freq:"week",alg:Array.isArray(o.alg)?o.alg.filter(a=>ALG[a]):[],
-  phone:/^[89]\d{7}$/.test(o.phone)?o.phone:"",plan:{},cooked:{},fav:Array.isArray(o.fav)?[...new Set(o.fav)].filter(i=>dish(i)):[],prices:{},have:{},need:{},shop:isK(o.shop)?o.shop:"",cook:null,timer:null};
+  phone:/^[89]\d{7}$/.test(o.phone)?o.phone:"",plan:{},cooked:{},fav:Array.isArray(o.fav)?[...new Set(o.fav)].filter(i=>dish(i)):[],prices:{},have:{},need:{},shop:isK(o.shop)?o.shop:"",notes:Array.isArray(o.notes)?o.notes.filter(x=>x&&typeof x.t==="string"&&x.t.trim()).slice(0,100).map(x=>({t:x.t.trim().slice(0,60),ok:!!x.ok})):[],cook:null,timer:null};
  for(const[k,p]of Object.entries(o.plan||{}))if(isK(k)&&p&&(dish(p.d)||["left","out"].includes(p.k)))s.plan[k]={d:dish(p.d)?p.d:0,k:["left","out"].includes(p.k)?p.k:"",g:num(p.g,0,20,0)};
  for(const k of Object.keys(o.cooked||{}))if(isK(k))s.cooked[k]=true;
  for(const[k,p]of Object.entries(o.prices||{}))if(ING[k]&&p&&p.p>0&&p.p<=500&&isK(p.on))s.prices[k]={p:+p.p,on:p.on};
@@ -836,12 +873,12 @@ function purge(){let n=0;for(const k of Object.keys(S.plan)){const p=S.plan[k];i
 
 /* ===== 6. SHOPPING ===== */
 const LEN={twice:4,week:7,month:30};
-function shopRange(){const t=today();if(!S.shop||S.shop>t||add(S.shop,LEN[S.freq]-1)<t){S.shop=t;S.have={};S.need={};save()}return Array.from({length:LEN[S.freq]},(_,i)=>add(S.shop,i)).filter(k=>k<=maxDay())}
+function shopRange(){const t=today();if(!S.shop||S.shop>t||add(S.shop,LEN[S.freq]-1)<t){S.shop=t;S.have={};S.need={};S.notes=S.notes.filter(x=>!x.ok);save()}return Array.from({length:LEN[S.freq]},(_,i)=>add(S.shop,i)).filter(k=>k<=maxDay())}
 function shopItems(){const a={},pan=new Set(),keys=shopRange();for(const k of keys){const p=S.plan[k];if(!p||!p.d||p.k)continue;const d=dish(p.d);for(const[i,q]of Object.entries(d.ing))a[i]=(a[i]||0)+q*paxOn(p)/2;d.pan.forEach(x=>pan.add(x[0]))}
  return{keys,empty:keys.filter(k=>!S.plan[k]).length,pan:Object.keys(PAN).filter(k=>pan.has(k)),items:Object.keys(ING).filter(k=>a[k]).map(k=>({k,q:a[k],have:(S.have[k]||0)>=a[k]*.99,c:price(k)?a[k]*price(k)/ING[k].base:null}))}}
-function shopMsg(){const s=shopItems(),buy=s.items.filter(i=>!i.have),need=s.pan.filter(k=>S.need[k]),c=buy.reduce((t,i)=>t+(i.c||0),0);
- if(!buy.length&&!need.length)return"";
- return T("Tolong belikan:","Please help me buy:")+"\n\n"+buy.map(i=>"• "+nm(ING[i.k])+", "+qty(i.k,i.q)).concat(need.map(k=>"• "+nm(PAN[k]))).join("\n")+"\n\n"+T("Lebih kurang ","About ")+up(c)+(buy.some(i=>i.c===null)||need.length?T(" (belum termasuk barang tanpa harga)"," (some items have no price yet)"):"")+"\n"+T("Terima kasih!","Thank you!")}
+function shopMsg(){const s=shopItems(),buy=s.items.filter(i=>!i.have),need=s.pan.filter(k=>S.need[k]),nt=S.notes.filter(x=>!x.ok),c=buy.reduce((t,i)=>t+(i.c||0),0);
+ if(!buy.length&&!need.length&&!nt.length)return"";
+ return T("Tolong belikan:","Please help me buy:")+"\n\n"+buy.map(i=>"• "+nm(ING[i.k])+", "+qty(i.k,i.q)).concat(need.map(k=>"• "+nm(PAN[k])),nt.map(x=>"• "+x.t)).join("\n")+"\n\n"+T("Lebih kurang ","About ")+up(c)+(buy.some(i=>i.c===null)||need.length||nt.length?T(" (belum termasuk barang tanpa harga)"," (some items have no price yet)"):"")+"\n"+T("Terima kasih!","Thank you!")}
 
 /* ===== 7. PICTURES ===== */
 function food(d){const[t,,k,f,e]=d.art;let s='<ellipse cx="100" cy="66" rx="92" ry="50" fill="#D9D2C7"/><ellipse cx="100" cy="60" rx="92" ry="50" fill="#FFF"/>';
@@ -853,9 +890,9 @@ function food(d){const[t,,k,f,e]=d.art;let s='<ellipse cx="100" cy="66" rx="92" 
  else s+=blob([[76,58,21,14],[122,58,21,14],[100,74,22,13],[99,46,22,14]],f,e);
  return s+'<path d="M70 74q10-12 20 0q-10 8-20 0Z" fill="#3F7A32"/><path d="M118 78q8-6 14 0" stroke="#D62828" stroke-width="5" fill="none" stroke-linecap="round"/>'}
 const plate=d=>`<svg width="100%" viewBox="0 0 200 120" aria-hidden="true">${food(d)}</svg>`;
-const hero=(d,h)=>`<svg width="100%" viewBox="0 0 300 192" aria-hidden="true" style="max-height:176px;display:block"><circle cx="150" cy="96" r="92" fill="${d.id%2?"#F18C8E":"#568EA6"}"/><path d="M22 40Q14 78 40 98" stroke="#E5482F" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M22 40q-2-12 6-18" stroke="#8CC46A" stroke-width="5" fill="none" stroke-linecap="round"/>${h?"":`<path d="M250 40Q262 8 288 18Q284 46 250 40Z" fill="#7DB35F"/><path d="M250 40L280 22" stroke="#3F7A32" stroke-width="2"/>`}<path d="M30 160Q30 138 44 128Q58 138 58 160Q44 172 30 160Z" fill="#D58BB8" stroke="#A4568A" stroke-width="2"/><path d="M44 128V164" stroke="#A4568A" stroke-width="2"/><path d="M248 162q4-18 20-14q18-6 20 10q-4 14-20 10q-14 6-20-6Z" fill="#EBCB8B" stroke="#B98F48" stroke-width="2"/><g transform="translate(34 36) scale(1.16)">${food(d)}</g></svg>`;
+const hero=(d,h)=>`<svg width="100%" viewBox="0 0 300 192" aria-hidden="true" style="max-height:176px;display:block"><circle cx="150" cy="96" r="92" fill="#D3E2E8"/><path d="M22 40Q14 78 40 98" stroke="#E5482F" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M22 40q-2-12 6-18" stroke="#8CC46A" stroke-width="5" fill="none" stroke-linecap="round"/>${h?"":`<path d="M250 40Q262 8 288 18Q284 46 250 40Z" fill="#7DB35F"/><path d="M250 40L280 22" stroke="#3F7A32" stroke-width="2"/>`}<path d="M30 160Q30 138 44 128Q58 138 58 160Q44 172 30 160Z" fill="#D58BB8" stroke="#A4568A" stroke-width="2"/><path d="M44 128V164" stroke="#A4568A" stroke-width="2"/><path d="M248 162q4-18 20-14q18-6 20 10q-4 14-20 10q-14 6-20-6Z" fill="#EBCB8B" stroke="#B98F48" stroke-width="2"/><g transform="translate(34 36) scale(1.16)">${food(d)}</g></svg>`;
 function scene(k){const ch=(y,c)=>[[82,y],[118,y],[100,y+13]].map(a=>`<ellipse cx="${a[0]}" cy="${a[1]}" rx="20" ry="12" fill="${c}" stroke="#B86A28" stroke-width="3"/>`).join("");
- let s='<circle cx="100" cy="66" r="62" fill="#F18C8E"/>';
+ let s='<circle cx="100" cy="66" r="62" fill="#D3E2E8"/>';
  if(k==="bowl")s+='<path d="M36 62H164Q158 116 100 116Q42 116 36 62Z" fill="#FFF"/><ellipse cx="100" cy="62" rx="64" ry="20" fill="#E7E2D3"/>'+ch(56,"#F0B84A");
  else if(k==="rice")s+='<path d="M36 62H164Q158 116 100 116Q42 116 36 62Z" fill="#568EA6"/><path d="M36 62Q50 22 100 22Q150 22 164 62Q100 84 36 62Z" fill="#FFF"/><path d="M70 52l8 4M94 40l8 4M120 50l8 4M100 60l8 4" stroke="#CFC7B4" stroke-width="4" stroke-linecap="round"/>';
  else if(k==="plate")s+='<ellipse cx="100" cy="72" rx="88" ry="42" fill="#FFF"/><ellipse cx="100" cy="72" rx="64" ry="28" fill="#C93A1E"/>'+ch(66,"#E39A4C");
@@ -874,23 +911,22 @@ let Q={k:today(),gs:[],x:0,more:[]}; /* gs: chosen food types, any number. Empty
 let DR=null,DRmsg="";
 const $=i=>document.getElementById(i);
 const btn=(a,label,o={})=>`<button type="button" data-a="${a}"${o.v!==undefined?` data-v="${o.v}"`:""}${o.c?` class="${o.c}"`:""}${o.p!==undefined?` aria-pressed="${!!o.p}"`:""}${o.x||""}>${label}</button>`;
-const tools=()=>`<div class="bar">${btn("lang",T("English","Melayu"))}</div>`;
+const esc=s=>s.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const SVG=(p,w=30)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const HEART='<path d="M12 20.5C5 15.5 3 12 3 8.8A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 9 2.2c0 3.2-2 6.7-9 11.7Z"/>';
-const ham=()=>btn("drawer",SVG('<path d="M4 6h16M4 12h16M4 18h16"/>')+"<span>Menu</span>",{c:"ham",x:' aria-haspopup="dialog"'});
-const head=(t,sub="",pre="",mid="")=>`<div class="top">${S.setup?`<div class="bar">${ham()}${mid}</div>`:tools()}${pre}<h1 tabindex="-1">${t}</h1>${sub}</div>`;
-const bk=(a,v)=>btn(a,"◀ "+T("Kembali","Back"),{v,c:"back"});
-/* Put logo.png in the same folder as this file. Without it, only the name shows. */
-const brand=()=>`<p class="brand"><img src="logo.png" alt="" onerror="this.remove()"><span>Chez Qayyum</span></p>`;
-const mast=t=>`<div class="mast">${brand()}${t?`<p>${t}</p>`:""}</div>`;
+const ham=()=>btn("drawer",SVG('<path d="M4 6h16M4 12h16M4 18h16"/>',28),{c:"ham",x:` aria-haspopup="dialog" aria-label="${T("Menu dan tetapan","Menu and settings")}"`});
+/* Stays at the top of every screen: logo and name on the left, menu on the right. */
+const LOGO='<img src="logo.png" alt="" onerror="this.remove()"><span>Chez Qayyum</span>';
+const header=()=>`<div>${S.setup?btn("go",LOGO,{v:"today",c:"brand"}):`<p class="brand">${LOGO}</p>`}${S.setup?ham():R.v==="setup"&&!R.step?"":btn("lang",T("English","Melayu"))}</div>`;
+const BACK=()=>"◀ "+T("Kembali","Back");
+const head=(t,sub="",up=0)=>`<div class="top">${up?btn("back",BACK(),{c:"sub"}):""}<h1 tabindex="-1">${t}</h1>${sub}</div>`;
 const people=n=>n+" "+T("orang",n>1?"people":"person");
 const shortDate=k=>{const d=dt(k);return k===today()?T("Hari ini","Today"):(S.lang==="en"?DE[d.getDay()].slice(0,3):SB[d.getDay()])+", "+d.getDate()+" "+mName(d.getMonth()).slice(0,3)};
 const inG=g=>g==="fav"?S.fav.map(dish).filter(allowed):inGroup(g);
 const catName=g=>g==="fav"?T("Kegemaran","Favourites"):gName(g);
 const costOf=d=>{const c=costText({d:d.id,k:"",g:Q.x});return c==="$?"?T("Harga belum lengkap","Price not complete"):`<b>${c}</b> ${T("untuk","for")} ${people(S.pax+Q.x)}`};
-const pill=()=>btn("find",SVG('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/>',28)+`<span>${T("Nak masak apa?","What to cook?")}<small>${shortDate(Q.k)} · ${people(S.pax+Q.x)}</small></span>`,{c:"pill"});
 const heart=d=>btn("fav",SVG(HEART,38),{v:d.id,c:"hrt",p:S.fav.includes(d.id),x:` aria-label="${T("Simpan sebagai kegemaran","Save as favourite")}: ${d.n}"`});
-const card=d=>{const p=S.plan[Q.k],sel=p&&p.d===d.id&&!p.k;return`<article class="li">${btn("dish",`<span class="ph">${hero(d,1)}${sel?`<span class="bdg">✓ ${T("Dipilih","Chosen")}</span>`:""}</span><span class="tt">${d.n}</span>${desc(d)?`<span class="ds">${desc(d)}</span>`:d.soft?`<span class="ds">${T("Sup, lembut","Soup, soft")}</span>`:""}<span>${costOf(d)}</span>`,{v:d.id,c:"lb"})}${heart(d)}</article>`};
+const card=d=>{const p=S.plan[Q.k],sel=p&&p.d===d.id&&!p.k;return`<article class="li">${btn("dish",`<span class="ph">${hero(d,1)}${sel?`<span class="bdg">✓ ${T("Dipilih","Chosen")}</span>`:""}</span><span class="tt">${d.n}</span>${desc(d)?`<span class="ds">${desc(d)}</span>`:d.soft?`<span class="ds">${T("Sup, lembut","Soup, soft")}</span>`:""}<span>${costOf(d)}</span><span class="rcp">${T("Bahan dan cara masak","Ingredients and instructions")}</span>`,{v:d.id,c:"lb"})}${heart(d)}</article>`};
 const typeKeys=()=>[...groups().map(g=>g[0]),"fav"];
 const chosen=()=>typeKeys().filter(g=>Q.gs.includes(g));
 const typeNames=()=>chosen().length?chosen().map(catName).join(", "):T("Semua jenis","All types");
@@ -915,16 +951,22 @@ function calendar(m0,sel,act,ok){const ks=monthKeys(m0.getFullYear(),m0.getMonth
  <p class="leg"><span><i>●</i> ${T("Ada lauk","Has a dish")}</span><span><i>✓</i> ${T("Sudah masak","Cooked")}</span><span><i class="q"></i> ${T("Hari ini","Today")}</span></p>`}
 const allergyLine=d=>{const al=algOf(d);return al.length?`<p class="b">${T("Mengandungi: ","Contains: ")}${al.map(a=>T(ALG[a][0],ALG[a][1])).join(", ")}</p>`:""};
 const rows=(d,n)=>[...Object.entries(d.ing).map(([k,a])=>[nm(ING[k]),qty(k,a*n/2)]),...d.pan.map(x=>[nm(PAN[x[0]]),panQty(x,n)])];
-/* The menu that slides in from the top left. */
+const ingList=(d,n)=>`<ul class="ls">${rows(d,n).map(x=>`<li><span>${x[0]}</span><span>${x[1]}</span></li>`).join("")}</ul>`;
+const stepList=(d,n)=>`<ol class="ls">${steps(d).map((x,i)=>`<li><b>${i+1}</b><span style="text-align:left;font-weight:400">${stepText(x,n)}</span></li>`).join("")}</ol>`;
+/* Month name on top, then seven days to tap. The arrows move one week. */
+const gap=(a,b)=>Math.round((dt(b)-dt(a))/864e5);
+function week(){const t=today(),mx=maxDay(),s=add(t,Math.floor(gap(t,Q.k)/7)*7),a=dt(s),z=dt([add(s,6),mx].sort()[0]),ar=(v,p,l,off)=>btn("wk",SVG(p,24),{v,x:` aria-label="${l}"${off?" disabled":""}`});
+ return`<section class="wkb"><div class="wkh">${ar(-1,'<path d="M15 5l-7 7 7 7"/>',T("Minggu sebelum","Previous week"),s<=t)}<p aria-live="polite">${a.getMonth()===z.getMonth()?mName(a.getMonth())+" "+a.getFullYear():mName(a.getMonth()).slice(0,3)+(a.getFullYear()===z.getFullYear()?"":" "+a.getFullYear())+" – "+mName(z.getMonth()).slice(0,3)+" "+z.getFullYear()}</p>${ar(1,'<path d="M9 5l7 7-7 7"/>',T("Minggu depan","Next week"),add(s,7)>mx)}</div>
+ <div class="wkd">${Array.from({length:7},(_,i)=>add(s,i)).filter(k=>k<=mx).map(k=>{const d=dt(k);return btn("wd",`${S.lang==="en"?DE[d.getDay()].slice(0,3):SB[d.getDay()]}<b>${d.getDate()}</b>`,{v:k,c:(k===Q.k?"se":"")+(k===t?" td":""),p:k===Q.k,x:` aria-label="${longDate(k)}, ${plannedName(S.plan[k])}"`})}).join("")}</div></section>`}
+/* The menu that slides in from the right. */
 function drawer(){const row=(k,a,b)=>btn("dr",`<span class="g">${a}<small>${b}</small></span>`,{v:k,c:"rw"}),fr={twice:T("2 kali seminggu","Twice a week"),week:T("Seminggu sekali","Once a week"),month:T("Sebulan sekali","Once a month")};
  const msg=DRmsg?`<p class="ok" role="status">${DRmsg}</p>`:"";
- if(DR!=="list")return`<div class="in">${btn("dr","◀ "+T("Kembali","Back"),{v:"list"})}${B[DR]()}${msg}<div class="end">${btn(DR==="phone"?"savephone":"dr",T("Okay","Done"),{v:"list",c:"go"})}</div></div>`;
- return`<div class="in">${brand()}${msg}${row("pax",T("Berapa orang","How many people"),people(S.pax))}${row("budget",T("Bajet sebulan","Monthly budget"),"$"+S.budget)}${row("alg",T("Alahan","Allergies"),S.alg.length?S.alg.map(a=>T(ALG[a][0],ALG[a][1])).join(", "):T("Tiada","None"))}${row("freq",T("Berapa kerap beli barang","How often to shop"),fr[S.freq])}${row("phone",T("Nombor WhatsApp","WhatsApp number"),S.phone?S.phone.slice(0,4)+" "+S.phone.slice(4):T("Belum ada","Not set"))}
+ if(DR!=="list")return`<div class="in">${btn("dr",BACK(),{v:"list",c:"sub"})}${B[DR]()}${msg}<div class="end">${btn(DR==="phone"?"savephone":"dr",T("Okay","Done"),{v:"list",c:"go"})}</div></div>`;
+ return`<div class="in"><h2>Menu</h2>${msg}${btn("alldish",`<span class="g">${T("Bahan dan cara masak","Ingredients and instructions")}<small>${T("Semua lauk","All dishes")} (${pool().length})</small></span>`,{c:"rw"})}${row("pax",T("Berapa orang","How many people"),people(S.pax))}${row("budget",T("Bajet sebulan","Monthly budget"),"$"+S.budget)}${row("alg",T("Alahan","Allergies"),S.alg.length?S.alg.map(a=>T(ALG[a][0],ALG[a][1])).join(", "):T("Tiada","None"))}${row("freq",T("Berapa kerap beli barang","How often to shop"),fr[S.freq])}${row("phone",T("Nombor WhatsApp","WhatsApp number"),S.phone?S.phone.slice(0,4)+" "+S.phone.slice(4):T("Belum ada","Not set"))}
  ${btn("lang",T("English","Melayu"))}
  <h2>${T("Data dalam telefon ini","Data on this phone")}</h2>${btn("backup",T("Simpan","Save"))}<label class="file">${T("Pulihkan","Restore")}<input type="file" id="rest" accept=".json,application/json"></label>${btn("reset",T("Padam","Delete"))}
  <div class="end">${btn("closedr",T("Okay","Done"),{c:"go"})}</div></div>`}
 function showDrawer(){const d=$("dlg"),a=document.activeElement,f=d.open&&a&&a.dataset?[a.dataset.a,a.dataset.v]:null,y=d.scrollTop;d.className="drawer";d.innerHTML=drawer();if(!d.open)d.showModal();d.scrollTop=f?y:0;if(f){const e=[...d.querySelectorAll("[data-a]")].find(x=>x.dataset.a===f[0]&&x.dataset.v===f[1]);if(e)e.focus({preventScroll:true})}}
-const back=(to,label)=>btn("go","◀ "+(label||T("Kembali","Back")),{v:to});
 const stepper=(m,p,val)=>`<div class="st">${btn(m[0],"−",{v:m[1],x:` aria-label="${T("Kurang","Less")}"`})}<p aria-live="polite">${val}</p>${btn(p[0],"+",{v:p[1],x:` aria-label="${T("Tambah","More")}"`})}</div>`;
 const missNote=m=>m.size?T(`Belum termasuk ${m.size} barang tanpa harga`,`Not counting ${m.size} item${m.size>1?"s":""} without a price`):"";
 function budgetBox(y,m){const r=rangeCost(monthKeys(y,m)),d=S.budget-Math.ceil(r.c-1e-9);
@@ -962,27 +1004,28 @@ const ABOUT=()=>`<footer class="abt"><div class="lgo"><span>Logo<br>Chez Qayyum<
 const V={
  setup(){const s=SETUP[R.step],n=R.step+1;
   const body=s==="lang"?`<h2 class="c">Pilih bahasa / Choose language</h2>${btn("setlang","Bahasa Melayu",{v:"bm",c:S.lang==="bm"?"on":"",p:S.lang==="bm"})}${btn("setlang","English",{v:"en",c:S.lang==="en"?"on":"",p:S.lang==="en"})}`:B[s]();
-  return`<div class="top">${R.step?tools():""}${mast("")}<h1 tabindex="-1">${R.step?T("Persediaan","Set up"):"Selamat datang"}</h1><p>${n} / ${SETUP.length}</p><div class="dots" aria-hidden="true">${SETUP.map((_,i)=>`<i class="${i<n?"f":""}"></i>`).join("")}</div></div><div class="bd">${body}<div class="nx">${R.step?btn("prev",T("Kembali","Back"),{c:"bk"}):btn("go","Menu",{v:"menu"})}${btn("next",n===SETUP.length?T("Okay","Finish"):T("Seterusnya","Next"),{c:"nxt"})}</div></div>`},
- today(){const k=today(),p=S.plan[k],d=p&&p.d&&!p.k?dish(p.d):null,ck=S.cooked[k],n=new Date(),r=p?dayCost(p):null,mid=d&&S.cook&&S.cook.date===k&&S.cook.d===d.id&&S.cook.step>=0;
-  return`<div class="top">${brand()}<div class="bar">${ham()}${pill()}</div></div><div class="bd"><section class="now1"><p>${longDate(k)}</p>${d?`<div class="ph">${hero(d)}</div>`:""}<h1 tabindex="-1">${plannedName(p)}</h1>
-  ${d?`<p>${r.part?T("Harga belum lengkap","Price not complete"):`<b>${up(r.c)}</b> ${T("untuk","for")} ${people(paxOn(p))}`}</p>`:p&&p.k==="left"?`<p>${T("Panaskan sampai betul-betul panas sebelum makan.","Heat until steaming hot before eating.")}</p>`:p?"":`<p class="info">${T("Tiada lauk yang sesuai dengan alahan.","No dish fits the allergies chosen.")}</p>`}
-  ${ck?`<p class="ok">✓ ${T("Sudah masak hari ini","Cooked today")}</p><div class="two">${btn("uncook",T("Belum masak lagi","Not cooked yet"))}${btn("cook",T("Tengok resipi","See recipe"))}</div>`:`<div class="two">${d?btn("cook",mid?T("Sambung masak","Carry on"):T("Masak","Cook"),{c:"go"}):""}${btn("change",d?T("Tukar lauk","Change dish"):T("Pilih lauk","Choose dish"),{v:k})}</div>`}${rnd()}</section>
-  ${budgetBox(n.getFullYear(),n.getMonth())}<h2>${T("Pilih lauk untuk ","Choose a dish for ")}${Q.k===k?T("hari ini","today"):longDate(Q.k)}</h2>${listing()}</div>`},
- list(){return`<div class="top"><div class="bar">${ham()}${pill()}</div><h1 tabindex="-1">${T("Lauk untuk ","Dishes for ")}${Q.k===today()?T("hari ini","today"):longDate(Q.k)}</h1></div><div class="bd">${listing()}</div>`},
+  return`<div class="top"><h1 tabindex="-1">${R.step?T("Persediaan","Set up"):"Selamat datang"}</h1><p>${n} / ${SETUP.length}</p><div class="dots" aria-hidden="true">${SETUP.map((_,i)=>`<i class="${i<n?"f":""}"></i>`).join("")}</div></div><div class="bd">${body}<div class="nx">${R.step?btn("prev",T("Kembali","Back"),{c:"bk"}):btn("go","Menu",{v:"menu"})}${btn("next",n===SETUP.length?T("Okay","Finish"):T("Seterusnya","Next"),{c:"nxt"})}</div></div>`},
+ today(){const t=today(),k=Q.k,now=k===t,p=S.plan[k],d=p&&p.d&&!p.k?dish(p.d):null,ck=S.cooked[k],a=dt(k),r=p?dayCost(p):null,mid=d&&now&&S.cook&&S.cook.date===k&&S.cook.d===d.id&&S.cook.step>=0,tg=(v,l)=>btn("info",l+(R.o===v?" ▴":" ▾"),{v,c:R.o===v?"on":"",x:` aria-expanded="${R.o===v}"`});
+  return`${week()}<div class="bd"><section class="now1"><p>${now?T("Hari ini, ","Today, "):""}${longDate(k)}</p>${d?`<div class="ph">${hero(d)}</div>`:""}<h1 tabindex="-1">${plannedName(p)}</h1>
+  ${d?`<p>${r.part?T("Harga belum lengkap","Price not complete"):`<b>${up(r.c)}</b> ${T("untuk","for")} ${people(paxOn(p))}`}</p>`:p&&p.k==="left"?`<p>${T("Panaskan sampai betul-betul panas sebelum makan.","Heat until steaming hot before eating.")}</p>`:p?"":now?`<p class="info">${T("Tiada lauk yang sesuai dengan alahan.","No dish fits the allergies chosen.")}</p>`:""}
+  ${ck?`<p class="ok">✓ ${T("Sudah masak","Cooked")}</p>`:""}
+  ${d?`<div class="two">${tg("ing",T("Bahan","Ingredients"))}${tg("st",T("Cara masak","Instructions"))}</div>${R.o?`<div class="xp">${R.o==="ing"?allergyLine(d)+ingList(d,paxOn(p)):stepList(d,paxOn(p))}</div>`:""}`:""}
+  ${ck?(now?btn("uncook",T("Belum masak lagi","Not cooked yet")):""):`${d&&now?btn("cook",mid?T("Sambung masak","Carry on cooking"):T("Mula masak","Start cooking"),{c:"go"}):""}<div class="two">${btn("change",d?T("Tukar lauk","Change dish"):T("Pilih lauk","Choose dish"),{v:k})}${rnd()}</div>`}</section>
+  ${budgetBox(a.getFullYear(),a.getMonth())}${ck?"":`<h2>${T("Pilih lauk untuk ","Choose a dish for ")}${now?T("hari ini","today"):longDate(k)}</h2>${listing()}`}</div>`},
+ list(){return head(T("Lauk untuk ","Dishes for ")+(Q.k===today()?T("hari ini","today"):longDate(Q.k)),"",1)+`<div class="bd">${listing()}</div>`},
  find(){const n=new Date(),m0=new Date(n.getFullYear(),n.getMonth()+(R.m||0),1);
-  return head(R.id?T("Tukar hari dan orang","Change day and people"):T("Cari lauk","Find a dish"),"","",bk("findback"))+`<div class="bd">${R.id?"":`<div class="card"><h2>${T("Makan apa?","What?")}</h2>${btn("types",typeNames()+" ▾")}</div>`}
-  <div class="card"><h2>${T("Hari apa?","When?")}</h2><p class="b">${longDate(Q.k)}</p>${calendar(m0,Q.k,"fsel",k=>k>=today()&&k<=maxDay()&&!S.cooked[k])}</div>
+  return head(T("Tukar hari dan orang","Change day and people"),"",1)+`<div class="bd"><div class="card"><h2>${T("Hari apa?","When?")}</h2><p class="b">${longDate(Q.k)}</p>${calendar(m0,Q.k,"fsel",k=>k>=today()&&k<=maxDay()&&!S.cooked[k])}</div>
   <div class="card"><h2>${T("Berapa orang?","Who?")}</h2><p>${T("Tambah kalau ada tetamu.","Add more if guests are coming.")}</p>${stepper(["fx",-1],["fx",1],people(S.pax+Q.x))}</div></div>
-  <div class="book"><div><p><b>${shortDate(Q.k)}</b><br>${people(S.pax+Q.x)}</p>${btn("fgo",R.id?T("Okay","Done"):T("Cari","Search"),{c:"go"})}</div></div>`},
+  <div class="book"><div><p><b>${shortDate(Q.k)}</b><br>${people(S.pax+Q.x)}</p>${btn("fgo",T("Okay","Done"),{c:"go"})}</div></div>`},
  confirm(){const d=dish(R.id);if(!allowed(d)){R.v="dish";return V.dish()}const p={d:d.id,k:"",g:Q.x},n=S.pax+Q.x,r=dayCost(p),old=S.plan[Q.k],t=dt(Q.k),left=S.budget-Math.ceil(rangeCost(monthKeys(t.getFullYear(),t.getMonth())).c-(old?dayCost(old).c:0)+r.c-1e-9);
-  return head(T("Sahkan pilihan","Confirm your choice"),"","",bk("dishagain",d.id))+`<div class="bd"><div class="card"><div style="display:flex;gap:14px;align-items:center"><span class="ph" style="width:120px;flex:none;margin:0;padding:8px">${plate(d)}</span><p class="l" style="min-width:0;overflow-wrap:anywhere">${d.n}</p></div></div>
+  return head(T("Sahkan pilihan","Confirm your choice"),"",1)+`<div class="bd"><div class="card"><div style="display:flex;gap:14px;align-items:center"><span class="ph" style="width:120px;flex:none;margin:0;padding:8px">${plate(d)}</span><p class="l" style="min-width:0;overflow-wrap:anywhere">${d.n}</p></div></div>
   <div class="sec"><h2>${T("Hari","Day")}</h2><p>${longDate(Q.k)}</p>${old&&(old.d!==d.id||old.k)?`<p class="info">${T("Menggantikan: ","Replaces: ")}${plannedName(old)}</p>`:""}<h2>${T("Orang","People")}</h2><p>${people(n)}</p>${btn("editday",T("Tukar hari atau orang","Change day or people"))}</div>
   <div class="sec"><h2>${T("Butiran harga","Price details")}</h2><ul class="ls">${Object.entries(d.ing).map(([k,a])=>`<li><span>${nm(ING[k])}, ${qty(k,a*n/2)}</span><span>${price(k)?"$"+(a*n/2*price(k)/ING[k].base).toFixed(2):T("Tiada harga","No price")}</span></li>`).join("")}<li><span class="l">${T("Jumlah lebih kurang","Total, about")}</span><span class="l">${up(r.c)}</span></li></ul>${r.miss.size?`<p class="info">${missNote(r.miss)}</p>`:""}
   <p class="${left<0?"bad":"ok"}">${left<0?T(`! Lebih bajet ${mName(t.getMonth())} $${-left}`,`! Over the ${mName(t.getMonth())} budget by $${-left}`):T(`Baki bajet ${mName(t.getMonth())} selepas ini: $${left}`,`${mName(t.getMonth())} budget left after this: $${left}`)}</p></div></div>
   <div class="book"><div><p><b class="l">${r.part?"$?":up(r.c)}</b><br>${shortDate(Q.k)}</p>${btn("pick",T("Sahkan","Confirm"),{v:d.id,c:"go"})}</div></div>`},
  cook(){const c=S.cook,d=dish(c.d),p=S.plan[c.date]||{g:0},n=paxOn(p),st=steps(d);
   if(c.step<0){const rows=[...Object.entries(d.ing).map(([k,a])=>[k,nm(ING[k]),qty(k,a*n/2)]),...d.pan.map(x=>[x[0],nm(PAN[x[0]]),panQty(x,n)])],al=algOf(d);
-   return head(T("Sediakan bahan","Get these ready"),`<p>${d.n}, ${n} ${T("orang",n>1?"people":"person")}</p>`)+`<div class="bd">${al.length?`<p class="b">${T("Mengandungi: ","Contains: ")}${al.map(a=>T(ALG[a][0],ALG[a][1])).join(", ")}</p>`:""}${rows.map(r=>btn("got",`<span class="bx" aria-hidden="true">✓</span><span class="g">${r[1]}<small>${r[2]}</small></span>`,{v:r[0],c:"rw"+(c.got.includes(r[0])?" dn":""),p:c.got.includes(r[0])})).join("")}${btn("step",T("Mula masak","Start cooking"),{v:0,c:"go"})}${back("today")}</div>`}
+   return head(T("Sediakan bahan","Get these ready"),`<p>${d.n}, ${n} ${T("orang",n>1?"people":"person")}</p>`)+`<div class="bd">${al.length?`<p class="b">${T("Mengandungi: ","Contains: ")}${al.map(a=>T(ALG[a][0],ALG[a][1])).join(", ")}</p>`:""}${rows.map(r=>btn("got",`<span class="bx" aria-hidden="true">✓</span><span class="g">${r[1]}<small>${r[2]}</small></span>`,{v:r[0],c:"rw"+(c.got.includes(r[0])?" dn":""),p:c.got.includes(r[0])})).join("")}${btn("step",T("Mula masak","Start cooking"),{v:0,c:"go"})}</div>`}
   const i=Math.min(c.step,st.length-1),s=st[i],last=i===st.length-1;
   return head(T(`Langkah ${i+1} / ${st.length}`,`Step ${i+1} / ${st.length}`),`<div class="dots" aria-hidden="true">${st.map((_,j)=>`<i class="${j<=i?"f":""}"></i>`).join("")}</div><div class="art">${scene(s[2])}</div>`)+`<div class="bd"><p class="step">${stepText(s,n)}</p>${s[3]||S.timer?btn("timer",timerLabel(s[3]),{v:s[3]||0,x:' id="tmr"'}):""}${last?btn("done",T("Sudah masak","Finished cooking"),{c:"go"}):btn("step",T("Seterusnya","Next"),{v:i+1,c:"go"})}${btn("step",i?T("Kembali","Back"):T("Tengok bahan","See ingredients"),{v:i-1})}${btn("go",T("Berhenti dulu","Pause for now"),{v:"today"})}</div>`},
  shop(){const s=shopItems(),buy=s.items.filter(i=>!i.have),have=s.items.filter(i=>i.have),c=buy.reduce((t,i)=>t+(i.c||0),0),miss=new Set(buy.filter(i=>i.c===null).map(i=>i.k)),a=dt(s.keys[0]),b=dt(s.keys[s.keys.length-1]);
@@ -990,46 +1033,71 @@ const V={
   const grp=(t,note,l)=>l.length?`<h2>${t}</h2>${note?`<p>${note}</p>`:""}${l.map(row).join("")}`:"";
   const g=S.freq==="month"?grp(T("Beli sekarang","Buy now"),T("Ayam, ikan dan daging: simpan beku.","Chicken, fish and beef: keep frozen."),buy.filter(i=>!ING[i.k].wk))+grp(T("Beli segar setiap minggu","Buy fresh every week"),T("Beli sikit-sikit, tidak tahan sebulan.","Buy a little at a time. These do not keep for a month."),buy.filter(i=>ING[i.k].wk)):grp(T("Pasar","Market"),"",buy.filter(i=>ING[i.k].sec!=="shop"))+grp(T("Kedai","Shop"),"",buy.filter(i=>ING[i.k].sec==="shop"));
   return head(T("Barang Dapur","Grocery List"),`<p>${a.getDate()} ${mName(a.getMonth())} – ${b.getDate()} ${mName(b.getMonth())}</p>`)+`<div class="bd">${s.empty?`<p class="info">${T(`${s.empty} hari belum ada lauk`,`${s.empty} days have no dish yet`)}</p>${btn("fillshop",T("Isi hari kosong","Fill empty days"))}`:""}
-  <div class="card"><div class="cost"><p class="pull">${up(c)}</p><p class="l">${T("Jumlah","Total")}<br><span style="font-weight:400;font-size:1rem">${T("harga anggaran","estimated")}</span></p></div>${miss.size?`<p class="info">${missNote(miss)}</p>`:""}${btn("send",T("Hantar ke keluarga","Send to family"),{c:"go"})}${btn("go",T("Tengok dan tukar harga","See and change prices"),{v:"prices"})}</div>
+  <div class="card"><div class="cost"><p class="pull">${up(c)}</p><p class="l">${T("Jumlah","Total")}<br><span style="font-weight:400;font-size:1rem">${T("harga anggaran","estimated")}</span></p></div>${miss.size?`<p class="info">${missNote(miss)}</p>`:""}${btn("send",T("Hantar ke keluarga","Send to family"),{c:"go"})}${btn("go",T("Tengok dan tukar harga","See and change prices"),{v:"prices"})}<p style="font-size:17px">${T("Harga pasaran Singapura, boleh berubah.","Singapore market prices, may change.")}</p></div>
+  ${notes()}
   ${g||`<p class="ok">${T("Semua sudah ada","You have everything")}</p>`}${have.length?`<h2>${T("Sudah ada","Already have")}</h2>${have.map(row).join("")}`:""}
   ${s.pan.length?`<h2>${T("Semak di rumah","Check at home")}</h2><p>${T("Tekan kalau sudah habis. Tidak dikira dalam jumlah.","Tap if it has run out. Not counted in the total.")}</p>${s.pan.map(k=>btn("need",`<span class="bx" aria-hidden="true">✓</span><span class="g">${nm(PAN[k])}${S.need[k]?`<small>${T("Perlu beli","Need to buy")}</small>`:""}</span>`,{v:k,c:"rw",p:!!S.need[k]})).join("")}`:""}
   ${btn("newlist",T("Mula senarai baru","Start a new list"))}</div>`},
- prices(){return head(T("Harga barang","Item prices"))+`<div class="bd"><p>${T("Tekan barang untuk masukkan harga yang anda bayar.","Tap an item to enter the price you paid.")}</p>${[[T("Belum ada harga","No price yet"),k=>!price(k)],[T("Sudah ada harga","Has a price"),k=>price(k)]].map(z=>{const ks=Object.keys(ING).filter(z[1]);return ks.length?`<h2>${z[0]}</h2>`+ks.map(k=>{const x=ING[k],o=S.prices[k];return btn("price",`<span class="g">${nm(x)}, ${per(k)}<small>${o?T("Harga sendiri, ","Your price, ")+dt(o.on).getDate()+" "+mName(dt(o.on).getMonth()):x.ss?T("Harga Sheng Siong, 30 Dis 2026","Sheng Siong price, 30 Dec 2026"):x.p?T("Harga anggaran, ","Average price, ")+refMonth(x.ref):T("Belum ada harga","No price yet")}</small></span><span class="l">${price(k)?"$"+price(k).toFixed(2):"?"}</span>`,{v:k,c:"rw"})}).join(""):""}).join("")}${back("shop")}</div>`},
- menu(){if(R.g){const l=inGroup(R.g);return head(gName(R.g),`<p>${l.length} ${T("lauk",l.length>1?"dishes":"dish")}</p>`)+`<div class="bd">${l.map(d=>btn("dish",`<span style="width:84px;flex:none">${plate(d)}</span><span class="g">${d.n}${desc(d)?`<small>${desc(d)}</small>`:d.soft?"<small>Sup, lembut</small>":""}</span>`,{v:d.id,c:"rw"})).join("")}${back("menu",T("Kembali ke Menu","Back to Menu"))}</div>`}
+ prices(){return head(T("Harga barang","Item prices"),"",1)+`<div class="bd"><p>${T("Tekan barang untuk masukkan harga yang anda bayar.","Tap an item to enter the price you paid.")}</p>${[[T("Belum ada harga","No price yet"),k=>!price(k)],[T("Sudah ada harga","Has a price"),k=>price(k)]].map(z=>{const ks=Object.keys(ING).filter(z[1]);return ks.length?`<h2>${z[0]}</h2>`+ks.map(k=>{const x=ING[k],o=S.prices[k];return btn("price",`<span class="g">${nm(x)}, ${per(k)}<small>${o?T("Harga sendiri, ","Your price, ")+dt(o.on).getDate()+" "+mName(dt(o.on).getMonth()):x.ss?T("Harga Sheng Siong, 30 Dis 2026","Sheng Siong price, 30 Dec 2026"):x.p?T("Harga anggaran, ","Average price, ")+refMonth(x.ref):T("Belum ada harga","No price yet")}</small></span><span class="l">${price(k)?"$"+price(k).toFixed(2):"?"}</span>`,{v:k,c:"rw"})}).join(""):""}).join("")}</div>`},
+ menu(){if(R.g){const l=inGroup(R.g);return head(gName(R.g),`<p>${l.length} ${T("lauk",l.length>1?"dishes":"dish")}</p>`,1)+`<div class="bd">${l.map(d=>btn("dish",`<span style="width:84px;flex:none">${plate(d)}</span><span class="g">${d.n}${desc(d)?`<small>${desc(d)}</small>`:d.soft?`<small>${T("Sup, lembut","Soup, soft")}</small>`:""}</span>`,{v:d.id,c:"rw"})).join("")}</div>`}
   const sec=(c,t)=>{const l=groups().filter(g=>g[3]===c);return l.length?`<h2>${t}</h2>${l.map(g=>btn("mg",`<span style="width:84px;flex:none">${plate(inGroup(g[0])[0])}</span><span class="g">${T(g[1],g[2])}<small>${inGroup(g[0]).length} ${T("lauk","dishes")}</small></span>`,{v:g[0],c:"rw"})).join("")}`:""};
-  return head("Menu",`<p>${pool().length} ${T("lauk","dishes")}</p>`)+`<div class="bd">${sec("u","The Usuals")}${sec("a","Asian Fusion")}${back(S.setup?"today":"setup")}</div>`},
- dish(){const d=dish(R.id),n=S.pax+Q.x,r=dayCost({d:d.id,k:"",g:Q.x}),ex=S.setup;
-  return`<div class="top"><div class="bar">${ex?ham():""}${bk("menuback",d.id)}</div><div class="li" style="margin:0"><div class="ph" style="margin:0">${hero(d,ex)}</div>${ex?heart(d):""}</div><h1 tabindex="-1">${d.n}</h1>${desc(d)?`<p class="deck">${desc(d)}</p>`:""}<p class="fact"><span>${people(n)}</span><span>· ${Object.keys(d.ing).length+d.pan.length} ${T("bahan","ingredients")}</span><span>· ${steps(d).length} ${T("langkah","steps")}</span></p></div>
+  return head(T("Semua lauk","All dishes"),`<p>${pool().length} ${T("lauk. Tekan untuk tengok bahan dan cara masak.","dishes. Tap one to see ingredients and instructions.")}</p>`,1)+`<div class="bd">${sec("u","The Usuals")}${sec("a","Asian Fusion")}</div>`},
+ dish(){const d=dish(R.id),n=S.pax+Q.x,r=dayCost({d:d.id,k:"",g:Q.x}),ex=S.setup,cp=S.plan[Q.k],same=cp&&cp.d===d.id&&!cp.k;
+  return`<div class="top">${btn("back",BACK(),{c:"sub"})}<div class="li" style="margin:0"><div class="ph" style="margin:0">${hero(d,ex)}</div>${ex?heart(d):""}</div><h1 tabindex="-1">${d.n}</h1>${desc(d)?`<p class="deck">${desc(d)}</p>`:""}<p class="fact"><span>${people(n)}</span><span>· ${Object.keys(d.ing).length+d.pan.length} ${T("bahan","ingredients")}</span><span>· ${steps(d).length} ${T("langkah","steps")}</span></p></div>
   <div class="bd"><div class="sec">${allergyLine(d)}${ex&&!allowed(d)?`<p class="bad">! ${T("Tidak sesuai dengan alahan yang dipilih. Sila pilih lauk lain.","Not safe for the allergies chosen. Please choose another dish.")}</p>`:""}${r.miss.size?`<p>${missNote(r.miss)}</p>`:""}</div>
-  <div class="sec"><h2>${T("Bahan untuk ","Ingredients for ")}${people(n)}</h2><ul class="ls">${rows(d,n).map(x=>`<li><span>${x[0]}</span><span>${x[1]}</span></li>`).join("")}</ul></div>
-  <div class="sec"><h2>${T("Cara masak","How to cook")}</h2><ol class="ls">${steps(d).map((x,i)=>`<li><b>${i+1}</b><span style="text-align:left;font-weight:400">${stepText(x,n)}</span></li>`).join("")}</ol></div></div>
-  ${ex?`<div class="book"><div><p><b class="l">${r.part?"$?":up(r.c)}</b> ${T("untuk","for")} ${people(n)}<br>${shortDate(Q.k)}</p>${allowed(d)?btn("choose",T("Pilih","Choose"),{v:d.id,c:"go"}):""}</div></div>`:""}`},
+  <div class="sec"><h2>${T("Bahan untuk ","Ingredients for ")}${people(n)}</h2>${ingList(d,n)}</div>
+  <div class="sec"><h2>${T("Cara masak","How to cook")}</h2>${stepList(d,n)}</div></div>
+  ${ex?`<div class="book"><div><p><b class="l">${r.part?"$?":up(r.c)}</b> ${T("untuk","for")} ${people(n)}<br>${shortDate(Q.k)}</p>${same?`<b>✓ ${T("Dipilih","Chosen")}</b>`:allowed(d)?btn("choose",T("Pilih","Choose"),{v:d.id,c:"go"}):""}</div></div>`:""}`},
  month(){const t=today(),mx=maxDay(),now=new Date(),m0=new Date(now.getFullYear(),now.getMonth()+(R.m||0),1),y=m0.getFullYear(),m=m0.getMonth(),ks=monthKeys(y,m),ok=k=>k<=mx&&(k>=t||!!S.plan[k]),see=ks.filter(ok),can=ks.filter(k=>k>=t&&k<=mx);
   if(!see.includes(R.k))R.k=see.includes(t)?t:see[0]||null;const left=can.filter(k=>!S.plan[k]).length;let rows="";
   if(R.k){const s0=add(R.k,-dt(R.k).getDay()),a=dt(s0),b=dt(add(s0,6));for(let i=0;i<7;i++){const k=add(s0,i),d=dt(k),p=S.plan[k],past=k<t;if(k>mx)break;rows+=btn("day",`<span class="dy">${S.lang==="en"?DE[d.getDay()].slice(0,3):SB[d.getDay()]}<b>${d.getDate()}</b></span><span class="g">${k===t?`<small>${T("Hari ini","Today")}</small>`:""}${past&&!p?"–":plannedName(p)}</span><span>${S.cooked[k]?"✓":p?(p.k?"$0":costText(p)):""}</span>`,{v:k,c:"rw"+(k===t?" now":past?" dn":"")})}
    rows=`<h2>${T("Minggu","Week of")} ${a.getDate()} ${mName(a.getMonth()).slice(0,3)} – ${b.getDate()} ${mName(b.getMonth()).slice(0,3)}</h2>${rows}`}
-  return`<div class="top"><div class="bar" style="align-items:center">${ham()}<h1 tabindex="-1" style="flex:1">${T("Kalendar","Calendar")}</h1></div></div><div class="bd">${calendar(m0,R.k,"sel",ok)}${rnd()}
+  return head(T("Kalendar","Calendar"))+`<div class="bd">${calendar(m0,R.k,"sel",ok)}${rnd()}
   ${R.k?`<div class="card"><h2>${longDate(R.k)}</h2>${dayPanel(R.k,1)}</div>`:`<p class="info">${T("Tiada lauk dirancang bulan ini","No dishes planned this month")}</p>`}
   ${left?btn("fillmonth",T(`Isi ${left} hari kosong`,`Fill ${left} empty day${left>1?"s":""}`),{x:` data-f="${can[0]}" data-t="${can[can.length-1]}"`}):""}${budgetBox(y,m)}${rows}</div>`},
- day(){return head(longDate(R.k))+`<div class="bd"><div class="card">${dayPanel(R.k)}</div>${back("month")}</div>`}
+ day(){return head(longDate(R.k),"",1)+`<div class="bd"><div class="card">${dayPanel(R.k)}</div></div>`}
 };
 function stepText(s,n){return T(s[0],s[1]).replace(/\{c([\d.]+)\}/g,(_,x)=>cups(x*n/2))}
 const left=()=>S.timer?Math.max(0,Math.ceil((S.timer.end-Date.now())/1000)):0;
 function timerLabel(m){if(S.timer){const l=left();return T("Tinggal ","Left ")+Math.floor(l/60)+":"+String(l%60).padStart(2,"0")+T(" · Henti"," · Stop")}return T(`Mula jam ${m} minit`,`Start ${m}-minute timer`)}
+let hdrNow="";
+/* Last thing on every screen: a Back button. Home has "back to top" instead, because there is nothing before it. */
+const endOf=()=>R.v==="setup"||R.v==="cook"&&S.cook.step>=0?"":R.v==="today"?ABOUT()+`<div class="endb">${btn("top","▲ "+T("Ke atas","Back to top"))}</div>`:`<div class="endb">${btn("back",BACK())}</div>`;
 function render(nav){
  document.documentElement.lang=S.lang==="en"?"en":"ms";
  if(S.setup&&!S.plan[today()]){fill(today(),today());save()}
  const a=document.activeElement,f=!nav&&a&&a.dataset&&a.dataset.a?[a.dataset.a,a.dataset.v]:null;
- const s0=$("strip"),sx=s0?s0.scrollLeft:0;$("app").innerHTML=V[R.v]()+(["today","list","shop","month","prices"].includes(R.v)?ABOUT():"");const sp=$("strip");if(sp)sp.scrollLeft=sx;if(DR)showDrawer();
+ const s0=$("strip"),sx=s0?s0.scrollLeft:0;const hh=header();if(hh!==hdrNow){$("hdr").innerHTML=hh;hdrNow=hh}$("app").innerHTML=V[R.v]()+endOf();const sp=$("strip");if(sp)sp.scrollLeft=sx;if(DR)showDrawer();
  const hide=!S.setup||["setup","cook","dish","find","confirm"].includes(R.v);$("nav").style.display=hide?"none":"";$("msg").classList.toggle("low",hide);
- const tab={today:"today",cook:"today",list:"today",shop:"shop",prices:"shop",month:"month",day:"month"}[R.v];
- $("nav").innerHTML=`<div>${[["today",T("Hari Ini","Today")],["shop",T("Barang Dapur","Grocery List")],["month",T("Bulan","Month")]].map(t=>`<button type="button" data-a="go" data-v="${t[0]}" class="${tab===t[0]?"on":""}"${tab===t[0]?' aria-current="page"':""} aria-label="${t[1]}" title="${t[1]}">${icon(t[0])}</button>`).join("")}</div>`;
+ const tab={today:"today",cook:"today",list:"today",dish:"today",menu:"today",shop:"shop",prices:"shop",month:"month",day:"month"}[R.v];
+ $("nav").innerHTML=`<div>${[["month",T("Kalendar","Calendar")],["today",T("Menu hari ini","Today's menu")],["shop",T("Barang Dapur","Grocery List")]].map(t=>`<button type="button" data-a="go" data-v="${t[0]}" class="${tab===t[0]?"on":""}"${tab===t[0]?' aria-current="page"':""} aria-label="${t[1]}" title="${t[1]}">${icon(t[0])}</button>`).join("")}</div>`;
  if(nav){window.scrollTo(0,0);const h=document.querySelector("#app h1");if(h)h.focus({preventScroll:true})}
  else if(f){const e=[...document.querySelectorAll("#app [data-a]")].find(x=>x.dataset.a===f[0]&&x.dataset.v===f[1]);if(e)e.focus({preventScroll:true})}
- wake()}
+ cur=snap();wake()}
 function say(t,u){const m=$("msg");m.innerHTML=t?`<div><p></p>${u?`<button type="button" data-a="undo">${T("Batal","Undo")}</button>`:`<button type="button" data-a="hush">OK</button>`}</div>`:"";if(t)m.querySelector("p").textContent=t+(saveOk?"":T(" (Tidak dapat disimpan)"," (Could not be saved)"))}
-const go=(v,o)=>{say("");if(v==="today"){const k=S.cooked[today()]?add(today(),1):today();Q={...Q,k,x:(S.plan[k]||{}).g||0}}R={step:0,v,...o};render(true)};
+/* ===== PAGES AND THE BACK BUTTON =====
+   Every new screen is one step in the browser history, so the phone's own Back button goes to the previous screen.
+   D counts the steps. Step 0 is the way out: arriving there only shows a message, a second press leaves the app.
+   Browsers only allow this after the first tap, so step 1 is added on that tap. */
+let D=0,cur=null,pend=0,keepQ=null,H={};
+const snap=()=>({r:JSON.parse(JSON.stringify(R)),q:JSON.parse(JSON.stringify(Q)),d:D,day:today()});
+const put=(s,push)=>{try{history[push?"pushState":"replaceState"](s,"")}catch(e){}H[s.d]=s.r};
+const jump=n=>{pend=1;history.go(n);setTimeout(()=>{if(pend){pend=0;put(snap())}},600)};
+function toHome(k=today()){Q={...Q,k,x:(S.plan[k]||{}).g||0};R={v:"today",step:0};if(D>1)jump(1-D);else put(snap())}
+function go(v,o){say("");if(v==="today"){toHome();return render(true)}
+ const same=R.v===v&&["shop","month"].includes(v);if(cur&&!same)put({...cur,d:D,y:window.scrollY});R={step:0,v,...o};if(!same)D++;put(snap(),!same);render(true)}
+const goBack=()=>D>1?history.back():(go(S.setup?"today":"setup",{step:0}));
+function fix(){if(!V[R.v]||(S.setup?R.v==="setup":!["setup","menu","dish"].includes(R.v))||R.v==="cook"&&!S.cook||["dish","confirm","find"].includes(R.v)&&!dish(R.id))R={v:S.setup?"today":"setup",step:0};
+ if(!(Q.k>=today()&&Q.k<=maxDay()))Q.k=today();if(R.v==="today")Q.x=(S.plan[Q.k]||{}).g||0;if(R.v==="cook"&&R.s!==undefined){S.cook.step=R.s;save()}}
+window.addEventListener("popstate",e=>{const s=e.state;if(!s||!s.r)return;if(pend){pend=0;D=s.d;put(snap());return}
+ if($("dlg").open){close();return jump(1)}
+ D=s.d;say("");if(D===0){render();return say(S.lang==="en"?"Press back once more to leave the app":"Tekan kembali sekali lagi untuk keluar")}
+ R={...s.r};Q={...Q,...s.q};if(keepQ){Q=keepQ;keepQ=null}fix();render(true);window.scrollTo(0,s.y||0)});
+document.addEventListener("click",()=>{if(D===0){D=1;put(snap(),1)}},true);
 function act(fn,msg){undo=JSON.stringify({plan:S.plan,cooked:S.cooked});fn();save();render();if(msg)say(msg,true)}
+
+function notes(){return`<div class="card"><h2><label for="nt">${T("Nota: barang lain","Notes: other things to buy")}</label></h2><form class="add" id="ntf" novalidate><input id="nt" type="text" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="${T("Contoh: sabun","Example: soap")}"><button>${T("Tambah","Add")}</button></form>
+ ${S.notes.length?`<div>${S.notes.map((x,i)=>`<div class="nt">${btn("note",`<span class="bx" aria-hidden="true">✓</span><span class="g">${esc(x.t)}</span>`,{v:i,c:"rw"+(x.ok?" dn":""),p:x.ok})}${btn("notex",SVG('<path d="M6 6l12 12M18 6L6 18"/>',22),{v:i,c:"x",x:` aria-label="${T("Buang","Remove")}: ${esc(x.t)}"`})}</div>`).join("")}</div><p style="font-size:17px">${T("Tidak dikira dalam jumlah. Ikut dihantar ke keluarga.","Not counted in the total. Sent to family with the list.")}</p>`:""}</div>`}
 
 /* ===== 9. TIMER, SCREEN ===== */
 let ac=null,wl=null;
@@ -1047,24 +1115,26 @@ const close=()=>{DR=null;DRmsg="";$("dlg").close()};
 function readPhone(){const v=$("ph").value.replace(/\D/g,"").replace(/^65(?=\d{8}$)/,"");if(v&&!/^[89]\d{7}$/.test(v)){$("phe").textContent=T("Nombor mesti 8 angka, bermula dengan 8 atau 9.","The number must be 8 digits, starting with 8 or 9.");$("ph").focus();return false}S.phone=v;save();return true}
 const shift=(lo,hi,v)=>Math.min(hi,Math.max(lo,v));
 const A={
- go:v=>go(v,v==="month"&&R.v==="day"?{m:monthOff(R.k),k:R.k}:{}),lang:()=>{S.lang=S.lang==="en"?"bm":"en";save();say("");render()},setlang:v=>{S.lang=v;save();render()},
+ go:v=>go(v,v==="month"&&R.v==="day"?{m:monthOff(R.k),k:R.k}:{}),back:()=>goBack(),top:()=>window.scrollTo(0,0),alldish:()=>{close();go("menu")},
+ wd:v=>{Q.k=v;Q.x=(S.plan[v]||{}).g||0;R.o="";say("");render()},wk:v=>A.wd([today(),[maxDay(),add(Q.k,7*v)].sort()[0]].sort()[1]),
+ info:v=>{R.o=R.o===v?"":v;render()},
+ note:v=>{S.notes[v].ok=!S.notes[v].ok;save();render()},notex:v=>{S.notes.splice(+v,1);save();render()},lang:()=>{S.lang=S.lang==="en"?"bm":"en";save();say("");render()},setlang:v=>{S.lang=v;save();render()},
  next(){if(SETUP[R.step]==="phone"){if(!readPhone())return;S.setup=true;S.shop=today();purge();fill(today(),add(today(),Math.max(14,LEN[S.freq])-1));save();return go("today")}go("setup",{step:R.step+1})},
- prev:()=>go("setup",{step:R.step-1}),
+ prev:()=>goBack(),
  pax:v=>{S.pax=shift(1,11,S.pax+ +v);save();render()},bud:v=>{S.budget=shift(50,1300,S.budget+ +v);save();render()},
  freq:v=>{S.freq=v;S.shop=today();save();render()},
- alg:v=>{S.alg=S.alg.includes(v)?S.alg.filter(x=>x!==v):[...S.alg,v];const n=S.setup?purge():0;undo=null;DRmsg=DR&&n?T(`${n} lauk ditukar kerana alahan`,`${n} dishes changed because of allergies`):"";if(S.setup&&S.cook&&!allowed(dish(S.cook.d)))S.cook=null;if(R.v==="cook"&&!S.cook)R={v:"today",step:0};save();render()},
+ alg:v=>{S.alg=S.alg.includes(v)?S.alg.filter(x=>x!==v):[...S.alg,v];const n=S.setup?purge():0;undo=null;DRmsg=DR&&n?T(`${n} lauk ditukar kerana alahan`,`${n} dishes changed because of allergies`):"";if(S.setup&&S.cook&&!allowed(dish(S.cook.d)))S.cook=null;if(R.v==="cook"&&!S.cook)toHome();save();render()},
  savephone:()=>{if(!readPhone())return;DR="list";DRmsg=T("Nombor disimpan","Number saved");showDrawer()},
  drawer:()=>{DR="list";DRmsg="";showDrawer()},dr:v=>{DR=v;DRmsg="";showDrawer();$("dlg").scrollTop=0},closedr:()=>close(),
  change:v=>{Q={...Q,k:v,x:(S.plan[v]||{}).g||0};go("list")},
- find:()=>go("find",{from:R.v,m:monthOff(Q.k)}),findback:()=>R.id?go("confirm",{id:R.id,from:R.from}):go(R.from==="today"?"today":"list"),
- fsel:v=>{Q.k=v;if(!R.id)Q.x=(S.plan[v]||{}).g||0;say("");render()},fx:v=>{Q.x=shift(0,20,Q.x+ +v);render()},fgo:()=>R.id?go("confirm",{id:R.id,from:R.from}):go("list"),
- editday:()=>go("find",{id:R.id,from:R.from,m:monthOff(Q.k)}),
+ fsel:v=>{Q.k=v;if(!R.id)Q.x=(S.plan[v]||{}).g||0;say("");render()},fx:v=>{Q.x=shift(0,20,Q.x+ +v);render()},fgo:()=>{keepQ={...Q};goBack()},
+ editday:()=>go("find",{id:R.id,m:monthOff(Q.k)}),
  cat:v=>{pickType(v);render()},more:v=>{Q.more=[...Q.more,v];render();const e=document.querySelector(`[data-g="${v}"]`),c=e&&e.querySelectorAll(".lb")[+e.dataset.n];if(c)c.focus({preventScroll:true})},
  types:()=>showTypes(true),type:v=>{pickType(v);render();showTypes()},
- typesok:()=>{close();const e=$("strip"),c=e&&e.querySelector(".sel");if(c)e.scrollLeft=c.offsetLeft-e.offsetLeft-18;if(e)window.scrollTo(0,e.getBoundingClientRect().top+window.scrollY-12)},
+ typesok:()=>{close();const e=$("strip"),c=e&&e.querySelector(".sel");if(c)e.scrollLeft=c.offsetLeft-e.offsetLeft-18;if(e)window.scrollTo(0,e.getBoundingClientRect().top+window.scrollY-74)},
  fav:v=>{const i=+v;S.fav=S.fav.includes(i)?S.fav.filter(x=>x!==i):[...S.fav,i];save();render()},
- choose:v=>go("confirm",{id:+v,from:R.from}),dishagain:v=>go("dish",{id:+v,from:R.from}),
- pick:v=>{const id=+v,k=Q.k;if(!dish(id)||!allowed(dish(id))||S.cooked[k]||k<today()||k>maxDay())return;R=k===today()?{v:"today",step:0}:{v:"day",k,step:0};act(()=>{S.plan[k]={d:id,k:"",g:Q.x}},dish(id).n+T(" dipilih untuk "," chosen for ")+(k===today()?T("hari ini","today"):shortDate(k)));window.scrollTo(0,0)},
+ choose:v=>go("confirm",{id:+v}),
+ pick:v=>{const id=+v,k=Q.k;if(!dish(id)||!allowed(dish(id))||S.cooked[k]||k<today()||k>maxDay())return;const g=Q.x;toHome(k);act(()=>{S.plan[k]={d:id,k:"",g};Q.x=g},dish(id).n+T(" dipilih untuk "," chosen for ")+(k===today()?T("hari ini","today"):shortDate(k)));window.scrollTo(0,0)},
  guest:v=>{const[k,n]=v.split("|");const p=S.plan[k];p.g=shift(0,20,p.g+ +n);save();render()},
  kind:v=>{const[k,t]=v.split("|"),p=S.plan[k]||{d:0,k:"",g:0};if(p.k===t&&!p.d)return act(()=>{delete S.plan[k]},T("Sudah ditukar","Changed"));act(()=>{S.plan[k]={...p,k:p.k===t?"":t}},p.k===t?T("Sudah ditukar","Changed"):t==="out"?T("Duit makan luar tidak dikira","Eating-out cost is not counted"):T("Tiada barang perlu dibeli untuk hari itu","No groceries needed for that day"))},
  clear:v=>act(()=>{delete S.plan[v]},T("Hari dikosongkan","Day cleared")),
@@ -1072,39 +1142,41 @@ const A={
  shuffle:v=>{close();let n=0;act(()=>{n=shuffle(+v)},"");n?say(T(`Menu sudah diaturkan untuk ${n} hari`,`Random menu ready for ${n} day${n>1?"s":""}`),true):say(T("Tiada hari untuk ditukar","No days to change"));window.scrollTo(0,0)},
  undo:()=>{if(!undo)return;const o=JSON.parse(undo);undo=null;S.plan=o.plan;S.cooked=o.cooked;purge();save();render();say(T("Sudah dibatalkan","Undone"))},
  hush:()=>{stopRing();say("")},
- cook:()=>{const k=today(),p=S.plan[k];if(!S.cook||S.cook.date!==k||S.cook.d!==p.d)S.cook={date:k,d:p.d,step:-1,got:[]};save();go("cook")},
+ cook:()=>{const k=today(),p=S.plan[k];if(!S.cook||S.cook.date!==k||S.cook.d!==p.d)S.cook={date:k,d:p.d,step:-1,got:[]};save();go("cook",{s:S.cook.step})},
  got:v=>{const g=S.cook.got;S.cook.got=g.includes(v)?g.filter(x=>x!==v):[...g,v];save();render()},
- step:v=>{S.cook.step=+v;save();go("cook")},
+ step:v=>{const s=+v,p=H[D-1],b=s<S.cook.step;if(b&&p&&p.v==="cook"&&p.s===s)return goBack();S.cook.step=s;save();if(b){R.s=s;put(snap());return render(true)}go("cook",{s})},
  timer:v=>{if(S.timer)S.timer=null;else{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}S.timer={end:Date.now()+v*6e4}}save();render()},
- done:()=>{const k=S.cook.date;S.cook=null;S.timer=null;stopRing();R={v:"today"};act(()=>{S.cooked[k]=true},T("Bagus! Sudah masak.","Well done! Cooking finished."));window.scrollTo(0,0)},
+ done:()=>{const k=S.cook.date;S.cook=null;S.timer=null;stopRing();toHome();act(()=>{S.cooked[k]=true},T("Bagus! Sudah masak.","Well done! Cooking finished."));window.scrollTo(0,0)},
  uncook:()=>act(()=>{delete S.cooked[today()]},T("Ditanda belum masak","Marked as not cooked")),
  have:v=>{const i=shopItems().items.find(x=>x.k===v);if(i.have)delete S.have[v];else S.have[v]=i.q;save();render()},
  need:v=>{if(S.need[v])delete S.need[v];else S.need[v]=true;save();render()},
  fillshop:()=>{const k=shopRange();act(()=>fill(k[0]<today()?today():k[0],k[k.length-1]),T("Hari kosong sudah diisi","Empty days filled"))},
  newlist:()=>ask(`<div><h2>${T("Mula senarai baru dari hari ini?","Start a new list from today?")}</h2><p>${T("Semua tanda akan dikosongkan.","All ticks will be cleared.")}</p>${btn("newyes",T("Ya, mula baru","Yes, start new"),{c:"go"})}${btn("close",T("Tidak","No"))}</div>`),
- newyes:()=>{close();S.shop=today();S.have={};S.need={};save();go("shop")},
+ newyes:()=>{close();S.shop=today();S.have={};S.need={};S.notes=S.notes.filter(x=>!x.ok);save();go("shop")},
  send:()=>{const m=shopMsg();if(!m)return say(T("Tiada barang perlu dibeli","Nothing to buy"));window.open("https://wa.me/"+(S.phone?"65"+S.phone:"")+"?text="+encodeURIComponent(m),"_blank","noopener")},
  price:v=>{const x=ING[v];ask(`<form data-k="${v}" novalidate><h2>${nm(x)}</h2><label for="pr">${T("Harga untuk ","Price for ")}${per(v)} ($)</label><input id="pr" type="text" inputmode="decimal" autocomplete="off" value="${price(v)?price(v).toFixed(2):""}" aria-describedby="pre"><p id="pre" class="b" style="color:var(--wine)" aria-live="polite"></p><button class="go">${T("Simpan harga","Save price")}</button>${S.prices[v]?btn("avg",x.p?T("Guna harga anggaran","Use average price"):T("Buang harga ini","Remove this price"),{v}):""}${btn("close",T("Kembali","Back"))}</form>`);$("pr").select()},
  avg:v=>{delete S.prices[v];save();close();render()},close:()=>close(),
- day:v=>go("day",{k:v}),dish:v=>go("dish",{id:+v,g:R.g,from:R.v}),mg:v=>go("menu",{g:v}),
- menuback:v=>{S.setup?go(R.from==="today"?"today":"list"):go("menu",{g:R.g});const e=document.querySelector(`[data-a=dish][data-v="${v}"]`);if(e){e.scrollIntoView({block:"center"});e.focus({preventScroll:true})}},
+ day:v=>go("day",{k:v}),dish:v=>{while(S.cooked[Q.k]&&Q.k<maxDay())Q.k=add(Q.k,1);go("dish",{id:+v})},mg:v=>go("menu",{g:v}),
  mon:v=>{const m=(R.m||0)+ +v;const lo=R.v==="month"?-1:0;if(m<lo||m>3)return say(m<lo?T("Tiada bulan sebelum ini","No earlier months"):T("Boleh rancang sampai 3 bulan sahaja","You can plan up to 3 months only"));R.m=m;R.k=null;say("");render()},
  sel:v=>{R.k=v;say("");render()},
  fillmonth:(v,e)=>{act(()=>fill(e.dataset.f,e.dataset.t),T("Hari kosong sudah diisi","Empty days filled"))},
  backup:()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="masak-apa-"+today()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);DRmsg=T("Salinan disimpan dalam folder muat turun","Backup saved to the downloads folder");if(DR)showDrawer()},
  reset:()=>ask(`<div><h2>${T("Padam semua data?","Delete all data?")}</h2><p>${T("Rancangan, harga dan tetapan akan hilang. Tidak boleh dibatalkan.","Plans, prices and settings will be lost. This cannot be undone.")}</p>${btn("close",T("Tidak, simpan","No, keep it"),{c:"go"})}${btn("resetyes",T("Ya, padam semua","Yes, delete all"))}</div>`),
- resetyes:()=>{close();const l=S.lang;S=clean({lang:l});undo=null;save();go("setup",{step:0})}
+ resetyes:()=>{close();const l=S.lang;S=clean({lang:l});undo=null;save();R={v:"setup",step:0};if(D>1)jump(1-D);else put(snap());render(true)}
 };
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&A[b.dataset.a])A[b.dataset.a](b.dataset.v,b)});
 /* Swipe the calendar left or right to change month. */
 let tx=null;
 document.addEventListener("touchstart",e=>{tx=e.target.closest("#calb")?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
 document.addEventListener("touchend",e=>{if(!tx)return;const p=e.changedTouches[0],dx=p.clientX-tx[0],dy=p.clientY-tx[1];tx=null;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))A.mon(dx<0?1:-1)},{passive:true});
+document.addEventListener("submit",e=>{if(e.target.id!=="ntf")return;e.preventDefault();const v=$("nt").value.trim();if(!v)return $("nt").focus();if(S.notes.length>=100)return say(T("Nota sudah penuh","Notes are full"));S.notes.push({t:v.slice(0,60),ok:false});save();render();$("nt").focus()});
 $("dlg").addEventListener("close",()=>{DR=null;DRmsg="";$("dlg").className=""});
 $("dlg").addEventListener("click",e=>{if(e.target===$("dlg")){const r=$("dlg").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}});
 $("dlg").addEventListener("submit",e=>{e.preventDefault();const k=e.target.dataset.k,v=Number($("pr").value.trim().replace(",",".").replace("$",""));if(!(v>0&&v<=500)){$("pre").textContent=T("Masukkan harga, contohnya 8.50","Enter a price, for example 8.50");return}S.prices[k]={p:Math.round(v*100)/100,on:today()};save();close();render();say(T("Harga disimpan","Price saved"))});
 document.addEventListener("change",async e=>{if(e.target.id!=="rest"||!e.target.files[0])return;const file=e.target.files[0];close();try{const o=JSON.parse(await file.text());if(!o||typeof o!=="object"||!o.plan||!o.setup)throw 0;S=clean(o);S.timer=null;undo=null;purge();save();go("today");say(T("Salinan sudah dibuka","Backup opened"))}catch(x){e.target.value="";say(T("Fail ini bukan salinan yang betul","This file is not a valid backup"))}});
-render(true);
+if("scrollRestoration"in history)history.scrollRestoration="manual";
+{const s=history.state;if(s&&s.r&&s.d>0){D=s.d;if(s.day===today()){R={...s.r};Q={...Q,...s.q};fix()}}}
+put(snap());render(true);
 </script>
 </body>
 </html>
