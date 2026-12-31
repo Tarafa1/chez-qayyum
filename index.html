@@ -194,6 +194,7 @@ nav button{min-height:62px;padding:4px 2px;border-top-width:4px;color:var(--soft
 .drawer{color:var(--ink)}dialog.drawer{margin:0 0 0 auto;border-radius:20px 0 0 20px}
 input[type=text],input[type=tel]{min-height:50px;border-width:1px;border-color:#5E8594;border-radius:12px}
 input::placeholder{font-weight:400;color:#6B858D}.nx button{min-height:48px}.haq .hb{min-height:50px;background:var(--act);color:#FFF}
+#msg>div{touch-action:pan-y;user-select:none;-webkit-user-select:none}#msg .x{background:none;border:0;color:#FFF;width:44px;min-height:44px;padding:0;margin-right:-6px;display:flex;align-items:center;justify-content:center;flex:none}
 /* Month, then seven days */
 .wkb{padding:10px 14px 0}.wkh{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;text-align:center;margin-bottom:8px}.wkh p{font-size:1.15rem;font-weight:700}
 .wkh button{width:46px;min-height:46px;padding:0;display:flex;align-items:center;justify-content:center}.wkh button:disabled{opacity:.35;cursor:default}
@@ -1074,7 +1075,7 @@ function render(nav){
  if(nav){window.scrollTo(0,0);const h=document.querySelector("#app h1");if(h)h.focus({preventScroll:true})}
  else if(f){const e=[...document.querySelectorAll("#app [data-a]")].find(x=>x.dataset.a===f[0]&&x.dataset.v===f[1]);if(e)e.focus({preventScroll:true})}
  cur=snap();wake()}
-function say(t,u){const m=$("msg");m.innerHTML=t?`<div><p></p>${u?`<button type="button" data-a="undo">${T("Batal","Undo")}</button>`:`<button type="button" data-a="hush">OK</button>`}</div>`:"";if(t)m.querySelector("p").textContent=t+(saveOk?"":T(" (Tidak dapat disimpan)"," (Could not be saved)"))}
+function say(t,u){const m=$("msg");m.innerHTML=t?`<div><p></p>${u?`<button type="button" data-a="undo">${T("Batal","Undo")}</button>`:`<button type="button" data-a="hush">OK</button>`}${u?btn("hush",SVG('<path d="M6 6l12 12M18 6L6 18"/>',22),{c:"x",x:` aria-label="${T("Tutup mesej","Close message")}"`}):""}</div>`:"";if(t)m.querySelector("p").textContent=t+(saveOk?"":T(" (Tidak dapat disimpan)"," (Could not be saved)"))}
 /* ===== PAGES AND THE BACK BUTTON =====
    Every new screen is one step in the browser history, so the phone's own Back button goes to the previous screen.
    D counts the steps. Step 0 is the way out: arriving there only shows a message, a second press leaves the app.
@@ -1165,6 +1166,14 @@ const A={
  resetyes:()=>{close();const l=S.lang;S=clean({lang:l});undo=null;save();R={v:"setup",step:0};if(D>1)jump(1-D);else put(snap());render(true)}
 };
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&A[b.dataset.a])A[b.dataset.a](b.dataset.v,b)});
+/* Swipe a message left or right to make it go away. */
+{let sx=null,sy=0,mv=0,box=null;const M=$("msg"),end=e=>{if(sx===null)return;const b=box,d=e.type==="pointercancel"?0:mv;sx=null;box=null;setTimeout(()=>{mv=0},50);
+  if(Math.abs(d)>70){b.style.transition="transform .2s,opacity .2s";b.style.transform=`translateX(${d<0?-110:110}%)`;b.style.opacity=0;setTimeout(()=>{if(b.isConnected)A.hush()},200)}
+  else{b.style.transition="transform .15s,opacity .15s";b.style.transform="";b.style.opacity=""}};
+ M.addEventListener("pointerdown",e=>{box=e.target.closest("#msg>div");if(!box||e.button)return;sx=e.clientX;sy=e.clientY;mv=0;box.style.transition="none"});
+ window.addEventListener("pointermove",e=>{if(sx===null)return;const d=e.clientX-sx;if(!mv&&(Math.abs(d)<10||Math.abs(d)<Math.abs(e.clientY-sy)))return;mv=d||1;box.style.transform=`translateX(${d}px)`;box.style.opacity=Math.max(.3,1-Math.abs(d)/300)});
+ window.addEventListener("pointerup",end);window.addEventListener("pointercancel",end);
+ M.addEventListener("click",e=>{if(mv){e.stopPropagation();e.preventDefault();mv=0}},true)}
 /* Swipe the calendar left or right to change month. */
 let tx=null;
 document.addEventListener("touchstart",e=>{tx=e.target.closest("#calb")?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
